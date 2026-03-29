@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}Create Profile — The Editorial Epicurean{% endblock %}
+
+{% block style %}
+<style>
+    .register-page {
+        min-height: calc(100vh - 64px - 90px);
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 60px 48px;
+        gap: 0;
+    }
+
+    /* Left image panel */
+    .register-image-panel {
+        width: 300px;
+        min-height: 540px;
+        border-radius: 12px 0 0 12px;
+        background: linear-gradient(160deg, #3a2e1a 0%, #6a4e2e 50%, #2D4B3F 100%);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 32px 28px;
+    }
+
+    .register-image-panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/></svg>') repeat;
+        opacity: 0.6;
+    }
+
+    .register-image-quote {
+        position: relative;
+        z-index: 2;
+        color: rgba(255,255,255,0.9);
+        font-family: 'Noto Serif', serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        line-height: 1.55;
+    }
+
+    /* Right form panel */
+    .register-form-panel {
+        background: var(--white);
+        border-radius: 0 12px 12px 0;
+        padding: 48px 44px;
+        flex: 1;
+        max-width: 520px;
+        box-shadow: 8px 4px 40px rgba(0,0,0,0.06);
+    }
+
+    .register-form-panel .label-tag {
+        display: block;
+        margin-bottom: 10px;
+        letter-spacing: 0.18em;
+    }
+
+    .register-form-panel h1 {
+        font-family: 'Noto Serif', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 24px;
+    }
+
+    .register-form { display: flex; flex-direction: column; gap: 18px; }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .register-submit {
+        width: 100%;
+        padding: 14px;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-top: 6px;
+    }
+
+    .register-login-cta {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 18px;
+    }
+
+    .register-login-cta a {
+        color: var(--secondary);
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1.5px solid var(--secondary);
+        padding-bottom: 1px;
+        transition: opacity 0.2s;
+    }
+    .register-login-cta a:hover { opacity: 0.7; }
+</style>
+{% endblock %}
+
+{% block start %}
+<section class="register-page">
+    <!-- Left image/quote panel -->
+    <div class="register-image-panel">
+        <blockquote class="register-image-quote">
+            "A recipe has no soul. You, as the cook, must bring soul to the recipe."
+        </blockquote>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="register-form-panel">
+        <span class="label-tag">Join Our Kitchen</span>
+        <h1>Create Profile</h1>
+
+        {% if messages %}
+            <div class="messages-box">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="register-form">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div>
+                    <label class="form-label" for="first_name">First Name</label>
+                    <input class="form-input" type="text" id="first_name" name="first_name" placeholder="Elias" required>
+                </div>
+                <div>
+                    <label class="form-label" for="last_name">Last Name</label>
+                    <input class="form-input" type="text" id="last_name" name="last_name" placeholder="Thorne" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label class="form-label" for="age">Age</label>
+                    <input class="form-input" type="number" id="age" name="age" placeholder="28" required>
+                </div>
+                <div>
+                    <label class="form-label" for="username">Username</label>
+                    <input class="form-input" type="text" id="username" name="username" placeholder="epicurean_chef" required autocomplete="username">
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="elias@editorialepicurean.com" required>
+            </div>
+
+            <div>
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary register-submit">
+                Begin Your Journey
+            </button>
+        </form>
+
+        <p class="register-login-cta">
+            Already a member? <a href="{% url 'login_page' %}">Log in here</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
